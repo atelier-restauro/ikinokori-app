@@ -23,7 +23,7 @@ workflows:
       app_store_connect: codemagic
     environment:
       node: 20
-      xcode: latest
+      xcode: 26.6  # 11/30：latest（Xcode 27.2）だと組み立てで失敗したので、11/27 に通った版に固定。2027年4月までに 27 へ上げる
       cocoapods: default
     scripts:
       - name: ゲーム本体と画像を所定の場所へ
