@@ -18,7 +18,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-APP_VER = 'β0.2（2026-11-30）'
+APP_VER = 'β0.3（2026-11-30）'
 FEEDBACK_URL = ''  # Googleフォームができたら入れる
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +44,8 @@ APP_CSS = '''
 html,body{height:100%;background:#0b0704;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 main{display:block;padding:0}
 .game{position:fixed;left:env(safe-area-inset-left);right:env(safe-area-inset-right);top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);height:auto!important;min-height:0!important;border-radius:0;box-shadow:none}
+#adbar{position:fixed;left:0;right:0;top:env(safe-area-inset-top);margin:0;border-radius:0;z-index:20}
+body:not(.noad) .game{top:calc(env(safe-area-inset-top) + 50px)}
 .appver{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
 .fbk{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border-radius:10px;border:2px solid var(--cool);color:#8ff3ff;text-decoration:none;font:400 15px "DotGothic16",monospace}
 </style>'''
