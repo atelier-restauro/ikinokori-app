@@ -18,7 +18,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-APP_VER = 'β0.3（2026-11-30）'
+APP_VER = 'β0.4（2026-12-01）'
 FEEDBACK_URL = ''  # Googleフォームができたら入れる
 
 ROOT = Path(__file__).resolve().parent.parent
