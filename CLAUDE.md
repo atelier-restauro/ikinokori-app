@@ -37,6 +37,7 @@
 - 決めたこと（12/05）：1時代は約3分（遊んでOK）・子どもの引き直しは広告で残さない。金星「海が干上がる」はかいとが遊んで問題なし（そのまま）。
 - 12/05：β0.5（公開ページと同時）。「試作」の文字をすべて消した・子どもの引き直し（広告）をなくした（広告で使える残機は保護された卵の1回だけ）・あそびかたの大絶滅の説明を直した・1時代を約3分に（TU.grow .3→.37、遊んで確認）。アプリ版だけ：セーブの二重保存（@capacitor/filesystem。保存のたびに DATA/ikinokori_save.json にも書き、起動時にそちらの svAt が新しければ戻して読み直す）。プライバシーポリシーに AdMob と広告オフの課金を追記（サイト）。
 - 次にやる：本物の広告（上のバナー＋リワード＝保護された卵・化石ポイント2倍）と広告オフの買い切り・広告の同意画面（UMP）。Re:Museum の game.html と codemagic.yaml（AdMob・課金の部品）を参考にする。入れたら Play の「広告」「データセーフティ」の申告と App Store のプライバシー回答も直す。
+- 広告の進め方（12/05 決定）：①同意画面（UMP）とテスト広告を先に（広告ユニットは Google のテスト用ID、アプリIDは本物）→ ②広告オフの買い切りは、両ストアに商品を登録してから。部品は Re:Museum と同じ（@capacitor-community/admob ^7.2.0・課金は @capgo/native-purchases ^7.19.3）。Re:Museum の codemagic.yaml の Info.plist（GADApplicationIdentifier・SKAdNetworkItems・NSUserTrackingUsageDescription）と AndroidManifest（APPLICATION_ID の meta-data）の書き方を写す。かいとの準備：AdMob でイキノコリの iOS・Android アプリを追加してアプリID（ca-app-pub-…~…）を2つもらう／AdMob「プライバシーとメッセージ → 欧州の規制」のメッセージにイキノコリの2アプリを足す。
 - テスト用：金星「暑くなる海」から始まる引き継ぎコード（/tmp にしか残っていない。必要なら作り直す：vsave の era 16・図鑑30種）。
 - 公開ページへの変更は tools/public_edits/ に残す（edit_version に渡した組）。
 - （済）次のビルドで入るもの：iOS の対応バージョンを 15 以上に（ITMS-90068、[skip ci] で入れただけ）。iOS 27 SDK は Codemagic の xcode: latest で自動。
