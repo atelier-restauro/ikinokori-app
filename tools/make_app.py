@@ -18,7 +18,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-APP_VER = 'β0.4（2026-12-01）'
+APP_VER = 'β0.5（2026-12-05）'
 FEEDBACK_URL = ''  # Googleフォームができたら入れる
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +50,21 @@ body:not(.noad) .game{top:calc(env(safe-area-inset-top) + 50px)}
 .fbk{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border-radius:10px;border:2px solid var(--cool);color:#8ff3ff;text-decoration:none;font:400 15px "DotGothic16",monospace}
 </style>'''
 rep('</style>', APP_CSS)
+
+# ---- セーブの二重保存（WebView の保存領域は、空きが少ないと OS に消されることがあるため。Re:Museum と同じ考え方） ----
+# 保存のたびに、アプリ用フォルダ（Filesystem の DATA）にも同じセーブを書く。起動時、そちらの方が新しければ（または WebView 側が消えていたら）戻して読み直す
+rep("const save=()=>{try{localStorage.setItem('ikinokori-v2',JSON.stringify(M))}catch(e){}};",
+    "const save=()=>{let t='';try{M.svAt=Date.now();t=JSON.stringify(M);localStorage.setItem('ikinokori-v2',t)}catch(e){}if(window.NSV)NSV(t)};")
+NATIVE = """<script>/* アプリ版：セーブの二重保存 */
+(()=>{const K='ikinokori-v2',P='ikinokori_save.json',F=()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem||null}catch(e){return null}};
+let T=null,Q='';const flush=async()=>{const f=F(),t=Q;if(!f||!t)return;Q='';clearTimeout(T);try{await f.writeFile({path:P,data:t,directory:'DATA',encoding:'utf8'})}catch(e){}};
+window.NSV=t=>{if(!t||!F())return;Q=t;clearTimeout(T);T=setTimeout(flush,700)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+(async()=>{const f=F();if(!f)return;let n=null,c=null;try{n=JSON.parse((await f.readFile({path:P,directory:'DATA',encoding:'utf8'})).data)}catch(e){}try{c=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(n&&typeof n==='object'&&(!c||(+n.svAt||0)>(+c.svAt||0))){if(sessionStorage.getItem('nsvBack'))return;sessionStorage.setItem('nsvBack','1');localStorage.setItem(K,JSON.stringify(n));location.reload()}
+  else if(c&&(!n||(+c.svAt||0)>(+n.svAt||0)))window.NSV(JSON.stringify(c))})()})();
+</script>"""
+rep('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NATIVE)
 
 # ---- ランキング → 自分の記録 ----
 rep("async function submitRank(score){", "async function submitRank(score){return;")
