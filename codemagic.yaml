@@ -1,6 +1,7 @@
 # イキノコリ！：iPhone用（TestFlight へ）と Android用（aab）を組み立てる設定
 # main に変更が来ると、iOS・Android とも自動でビルドが始まる（Re:Museum と同じ仕組み）
 # 説明だけの変更（*.md）・道具（tools/）・フォントの元（fonts/）だけの変更ではビルドしない
+# 広告（AdMob）のアプリID：AdMob の「アプリの設定」にある ca-app-pub-…~… （広告ユニットIDの「/」とは別物）
 workflows:
   ios-testflight:
     name: iOS TestFlight
@@ -22,6 +23,8 @@ workflows:
     integrations:
       app_store_connect: codemagic
     environment:
+      vars:
+        ADMOB_APP_ID_IOS: "ここにiOSのアプリID"
       node: 20
       xcode: 26.6  # 11/30：latest（Xcode 27.2）だと組み立てで失敗したので、11/27 に通った版に固定。2027年4月までに 27 へ上げる
       cocoapods: default
@@ -65,6 +68,13 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string ja" $PLIST
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName イキノコリ！" $PLIST || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string イキノコリ！" $PLIST
           sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
+          # 広告（AdMob）：アプリID・広告の計測（SKAdNetwork）・トラッキングの確認の文（Re:Museum と同じ書き方）
+          case "$ADMOB_APP_ID_IOS" in ca-app-pub-*~*) ;; *) echo "ADMOB_APP_ID_IOS が入っていない"; exit 1;; esac
+          /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string $ADMOB_APP_ID_IOS" $PLIST || /usr/libexec/PlistBuddy -c "Set :GADApplicationIdentifier $ADMOB_APP_ID_IOS" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems array" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0 dict" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :NSUserTrackingUsageDescription string あなたに合った広告を表示するために使用します。" $PLIST || true
       - name: ゲームをアプリに入れる
         script: npx cap sync ios
       - name: 署名の準備
@@ -114,6 +124,8 @@ workflows:
     environment:
       android_signing:
         - upload
+      vars:
+        ADMOB_APP_ID_ANDROID: "ここにAndroidのアプリID"
       node: 20
       java: 21
     scripts:
@@ -141,6 +153,10 @@ workflows:
           sed -i '' 's/compileSdkVersion = [0-9]*/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]*/targetSdkVersion = 36/' android/variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
           cp MainActivity.java android/app/src/main/java/jp/ikinokori/app/MainActivity.java
+          # 広告（AdMob）：アプリID
+          case "$ADMOB_APP_ID_ANDROID" in ca-app-pub-*~*) ;; *) echo "ADMOB_APP_ID_ANDROID が入っていない"; exit 1;; esac
+          sed -i '' "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID_ANDROID\"/></application>#" android/app/src/main/AndroidManifest.xml
+          grep -c "gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml
       - name: ゲームをアプリに入れる
         script: npx cap sync android
       - name: アプリを組み立てる

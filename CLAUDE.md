@@ -36,8 +36,15 @@
 - 残り：上の広告の帯でせまくないか（本物の広告を入れるときに見る）／本物の広告と広告オフの買い切り・同意画面（次にやる）／正式なゲーム名（後回し）／2027年4月までに Xcode 27 へ（いまは 26.6 に固定）。
 - 決めたこと（12/05）：1時代は約3分（遊んでOK）・子どもの引き直しは広告で残さない。金星「海が干上がる」はかいとが遊んで問題なし（そのまま）。
 - 12/05：β0.5（公開ページと同時）。「試作」の文字をすべて消した・子どもの引き直し（広告）をなくした（広告で使える残機は保護された卵の1回だけ）・あそびかたの大絶滅の説明を直した・1時代を約3分に（TU.grow .3→.37、遊んで確認）。アプリ版だけ：セーブの二重保存（@capacitor/filesystem。保存のたびに DATA/ikinokori_save.json にも書き、起動時にそちらの svAt が新しければ戻して読み直す）。プライバシーポリシーに AdMob と広告オフの課金を追記（サイト）。
-- 次にやる：本物の広告（上のバナー＋リワード＝保護された卵・化石ポイント2倍）と広告オフの買い切り・広告の同意画面（UMP）。Re:Museum の game.html と codemagic.yaml（AdMob・課金の部品）を参考にする。入れたら Play の「広告」「データセーフティ」の申告と App Store のプライバシー回答も直す。
+- （12/12 に①を入れた。下の 12/12 を参照）本物の広告（上のバナー＋リワード＝保護された卵・化石ポイント2倍）と広告オフの買い切り・広告の同意画面（UMP）。Re:Museum の game.html と codemagic.yaml（AdMob・課金の部品）を参考にする。入れたら Play の「広告」「データセーフティ」の申告と App Store のプライバシー回答も直す。
 - 広告の進め方（12/05 決定）：①同意画面（UMP）とテスト広告を先に（広告ユニットは Google のテスト用ID、アプリIDは本物）→ ②広告オフの買い切りは、両ストアに商品を登録してから。部品は Re:Museum と同じ（@capacitor-community/admob ^7.2.0・課金は @capgo/native-purchases ^7.19.3）。Re:Museum の codemagic.yaml の Info.plist（GADApplicationIdentifier・SKAdNetworkItems・NSUserTrackingUsageDescription）と AndroidManifest（APPLICATION_ID の meta-data）の書き方を写す。かいとの準備：AdMob でイキノコリの iOS・Android アプリを追加してアプリID（ca-app-pub-…~…）を2つもらう／AdMob「プライバシーとメッセージ → 欧州の規制」のメッセージにイキノコリの2アプリを足す。
+- 12/12：β0.6（アプリ版だけ。公開ページは変えていない）＝広告の①（同意画面とテスト広告）。中身は tools/make_app.py の「広告」の段と MainActivity.java：
+  - 起動時：同意の確認（UMP。EU・英国などだけ同意画面が出る）→ 広告OKなら AdMob を初期化 → iOS はトラッキングの確認 → 上にバナー（ADAPTIVE_BANNER・TOP_CENTER）。バナーの高さはアプリから届いた値＋すき間4pxを --adh に入れ、#adbar（下の地）とゲーム画面の上をそのぶん下げる。読み込めないときは 0（ゲーム画面が広がる・60秒後にやり直し）。
+  - 「広告を見て〜」（保護された卵・化石ポイント2倍）は fakeAd を差しかえて本物の動画広告（リワード）。見る前にセーブ。最後まで見たら特典、途中で閉じたら「特典はなし」。同意しなかった人（広告を出せない人）には広告なしで特典を渡す。広告のあいだはゲームの音を止める（window.ADPLAY）。ブラウザ（部品なし）では今までどおり仮の3秒画面。
+  - 記録→設定：「広告のプライバシー設定」（同意を見直す。必要な国の人にだけ出る）／テスト版だけ「同意画面のテスト」（同意を消して、EUにいることにして出し直す）と状態の1行（同意・広告・バナーの高さ・動画・エラー）。
+  - Android の切り欠き：MainActivity がページに window.__cutTop（dp）を知らせ、バナーをその高さぶん下げる（ゲーム画面は MainActivity が切り欠きの分だけ下げているので、それに合わせる）。window.__umpId は同意画面テスト用の端末ID（ANDROID_ID の MD5・大文字）。iOS はテスト端末IDを取れないので、同意画面を見るなら VPN でEUの国につなぐ。
+  - 広告ユニットは Google のテスト用ID（make_app.py の AD_TEST・AD_UNITS）。アプリIDは codemagic.yaml の vars（ADMOB_APP_ID_IOS・ADMOB_APP_ID_ANDROID。入っていないとビルドが止まる）。部品は package.json の @capacitor-community/admob ^7.2.0。
+  - 次（②）：本番の広告ユニット（バナー1・リワード1を各OSで）を AdMob で作る → AD_TEST=False・AD_UNITS を書きかえ／広告オフの買い切り（両ストアに商品登録してから・@capgo/native-purchases）／Play の「広告」「広告ID」「データセーフティ」と App Store のプライバシー回答（トラッキングの確認を出すので「トラッキングに使う」側）を直す。
 - テスト用：金星「暑くなる海」から始まる引き継ぎコード（/tmp にしか残っていない。必要なら作り直す：vsave の era 16・図鑑30種）。
 - 公開ページへの変更は tools/public_edits/ に残す（edit_version に渡した組）。
 - （済）次のビルドで入るもの：iOS の対応バージョンを 15 以上に（ITMS-90068、[skip ci] で入れただけ）。iOS 27 SDK は Codemagic の xcode: latest で自動。
