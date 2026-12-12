@@ -24,7 +24,7 @@ workflows:
       app_store_connect: codemagic
     environment:
       vars:
-        ADMOB_APP_ID_IOS: "ここにiOSのアプリID"
+        ADMOB_APP_ID_IOS: "ca-app-pub-6531315195533627~8854209389"
       node: 20
       xcode: 26.6  # 11/30：latest（Xcode 27.2）だと組み立てで失敗したので、11/27 に通った版に固定。2027年4月までに 27 へ上げる
       cocoapods: default
@@ -125,7 +125,7 @@ workflows:
       android_signing:
         - upload
       vars:
-        ADMOB_APP_ID_ANDROID: "ここにAndroidのアプリID"
+        ADMOB_APP_ID_ANDROID: "ca-app-pub-6531315195533627~6091093481"
       node: 20
       java: 21
     scripts:

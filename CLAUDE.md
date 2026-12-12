@@ -43,7 +43,7 @@
   - 「広告を見て〜」（保護された卵・化石ポイント2倍）は fakeAd を差しかえて本物の動画広告（リワード）。見る前にセーブ。最後まで見たら特典、途中で閉じたら「特典はなし」。同意しなかった人（広告を出せない人）には広告なしで特典を渡す。広告のあいだはゲームの音を止める（window.ADPLAY）。ブラウザ（部品なし）では今までどおり仮の3秒画面。
   - 記録→設定：「広告のプライバシー設定」（同意を見直す。必要な国の人にだけ出る）／テスト版だけ「同意画面のテスト」（同意を消して、EUにいることにして出し直す）と状態の1行（同意・広告・バナーの高さ・動画・エラー）。
   - Android の切り欠き：MainActivity がページに window.__cutTop（dp）を知らせ、バナーをその高さぶん下げる（ゲーム画面は MainActivity が切り欠きの分だけ下げているので、それに合わせる）。window.__umpId は同意画面テスト用の端末ID（ANDROID_ID の MD5・大文字）。iOS はテスト端末IDを取れないので、同意画面を見るなら VPN でEUの国につなぐ。
-  - 広告ユニットは Google のテスト用ID（make_app.py の AD_TEST・AD_UNITS）。アプリIDは codemagic.yaml の vars（ADMOB_APP_ID_IOS・ADMOB_APP_ID_ANDROID。入っていないとビルドが止まる）。部品は package.json の @capacitor-community/admob ^7.2.0。
+  - 広告ユニットは Google のテスト用ID（make_app.py の AD_TEST・AD_UNITS）。アプリIDは codemagic.yaml の vars（ADMOB_APP_ID_IOS ~8854209389・ADMOB_APP_ID_ANDROID ~6091093481。12/12 AdMob に「ストア未掲載」で追加。公開したらストアにリンクする）。部品は package.json の @capacitor-community/admob ^7.2.0。
   - 次（②）：本番の広告ユニット（バナー1・リワード1を各OSで）を AdMob で作る → AD_TEST=False・AD_UNITS を書きかえ／広告オフの買い切り（両ストアに商品登録してから・@capgo/native-purchases）／Play の「広告」「広告ID」「データセーフティ」と App Store のプライバシー回答（トラッキングの確認を出すので「トラッキングに使う」側）を直す。
 - テスト用：金星「暑くなる海」から始まる引き継ぎコード（/tmp にしか残っていない。必要なら作り直す：vsave の era 16・図鑑30種）。
 - 公開ページへの変更は tools/public_edits/ に残す（edit_version に渡した組）。
