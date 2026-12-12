@@ -1,4 +1,4 @@
-# イキノコリ！ アプリ版 — 引き継ぎメモ
+# ゼツメツ日和（旧イキノコリ！）アプリ版 — 引き継ぎメモ
 
 ゲーム全体の引き継ぎメモ（Claude Docs）：https://claude.ai/artifact/M1sETkR2ydo9xzApTqQKVt
 公開ページ（ブラウザ版）：https://claude.ai/artifact/AEeNFzBgjey7HauZcF5oB2
@@ -13,7 +13,7 @@
 ## 仕組み（Re:Museum と同じ）
 - ビルドは**手動**（12/05 かいと決定）。push してもビルドは始まらない（Codemagic の自動の知らせがこのリポジトリではつながっていない）。push したら、かいとが Codemagic で「Start new build」→ Android と iOS TestFlight。iOS はできると TestFlight に自動で送られ、Apple の審査にも自動で出る。Android の aab はかいとが Play のクローズドテストへ手で入れる。
 - *.md・tools/・fonts/ だけの変更ではビルドしない（codemagic.yaml の changeset）。
-- アプリID `jp.ikinokori.app`（変えられない）。ホーム画面の名前「イキノコリ！」。縦向きのみ・iPhoneのみ（iPadは不可）。
+- アプリID `jp.ikinokori.app`（変えられない）。ホーム画面の名前「ゼツメツ日和」（12/12 まで「イキノコリ！」）。縦向きのみ・iPhoneのみ（iPadは不可）。
 - iOS の署名は Re:Museum と同じやり方（ビルドのたびに配布用の証明書を作り直す）。App Store Connect の連携 `codemagic` を使う。
 - Android の署名は Codemagic の鍵 `upload`（Re:Museum と共用）。versionCode は Codemagic のビルド番号そのまま。
 
@@ -46,7 +46,7 @@
   - 広告ユニットは Google のテスト用ID（make_app.py の AD_TEST・AD_UNITS）。アプリIDは codemagic.yaml の vars（ADMOB_APP_ID_IOS ~8854209389・ADMOB_APP_ID_ANDROID ~6091093481。12/12 AdMob に「ストア未掲載」で追加。公開したらストアにリンクする）。部品は package.json の @capacitor-community/admob ^7.2.0。
   - AdMob「欧州の規制」：イキノコリ用のメッセージ2つ（iOS・Android・英語＋31言語）を公開済み。「同意しない」は全部の国でオン、「閉じる（同意しない）」はオフ（Re:Museum と同じ・12/12）。IDFA 説明メッセージは作らない。
   - 次（②）：本番の広告ユニット（バナー1・リワード1を各OSで）を AdMob で作る → AD_TEST=False・AD_UNITS を書きかえ／広告オフの買い切り（両ストアに商品登録してから・@capgo/native-purchases）／Play の「広告」「広告ID」「データセーフティ」と App Store のプライバシー回答（トラッキングの確認を出すので「トラッキングに使う」側）を直す。
-- 12/12 名前が決まった（かいと）：**ゼツメツ日和**（英語名 **Perfect Day for Extinction**）。説明「何度でも進化する、ドット絵サバイバル」（App Store はサブタイトル、Play はタイトルの後ろに「 ― 」でつなぐ）。ウェブ検索では同じ名前のゲームは見つからなかった（似た名前に Steam の「Extinction Day」〔2026年4月・人類を滅ぼす戦略ゲーム〕）。商標（J-PlatPat）はまだ見ていない。まだどこも書きかえていない：ホーム画面の名前・ゲーム内のタイトル・公開ページの題名（公開ページはかいとの確認待ち）・ストア掲載・AdMob のアプリ名・プライバシーポリシーのページ。
+- 12/12 名前が決まった（かいと）：**ゼツメツ日和**（英語名 **Perfect Day for Extinction**）。説明「何度でも進化する、ドット絵サバイバル」（App Store はサブタイトル、Play はタイトルの後ろに「 ― 」でつなぐ）。ウェブ検索では同じ名前のゲームは見つからなかった（似た名前に Steam の「Extinction Day」〔2026年4月・人類を滅ぼす戦略ゲーム〕）。商標（J-PlatPat）はまだ見ていない。12/12 に書きかえた：公開ページの題名と系統の1枚絵の文字（「ゼツメツ日和　観測記録 No.…」）・画像のファイル名（zetsumetsu-biyori_No….png）＝tools/public_edits/2026-12-12.py、アプリのホーム画面の名前（capacitor.config.json の appName・codemagic.yaml の CFBundleDisplayName）。β0.6 のビルドに入る。セーブの名前（ikinokori-v2・ikinokori_save.json）とアプリID jp.ikinokori.app は変えない（つづきが消えるため）。まだ：ストア掲載（Play・App Store Connect）・AdMob のアプリ名・プライバシーポリシーのページ（サイトの ikinokori-privacy.html）。タイトル画面にゲーム名の文字は出ていない（もともと）。
 - テスト用：金星「暑くなる海」から始まる引き継ぎコード（/tmp にしか残っていない。必要なら作り直す：vsave の era 16・図鑑30種）。
 - 公開ページへの変更は tools/public_edits/ に残す（edit_version に渡した組）。
 - （済）次のビルドで入るもの：iOS の対応バージョンを 15 以上に（ITMS-90068、[skip ci] で入れただけ）。iOS 27 SDK は Codemagic の xcode: latest で自動。

@@ -1,4 +1,4 @@
-# イキノコリ！：iPhone用（TestFlight へ）と Android用（aab）を組み立てる設定
+# ゼツメツ日和（旧イキノコリ！）：iPhone用（TestFlight へ）と Android用（aab）を組み立てる設定
 # main に変更が来ると、iOS・Android とも自動でビルドが始まる（Re:Museum と同じ仕組み）
 # 説明だけの変更（*.md）・道具（tools/）・フォントの元（fonts/）だけの変更ではビルドしない
 # 広告（AdMob）のアプリID：AdMob の「アプリの設定」にある ca-app-pub-…~… （広告ユニットIDの「/」とは別物）
@@ -66,7 +66,7 @@ workflows:
           /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" $PLIST || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" $PLIST
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string ja" $PLIST
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName イキノコリ！" $PLIST || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string イキノコリ！" $PLIST
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ゼツメツ日和" $PLIST || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string ゼツメツ日和" $PLIST
           sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
           # 広告（AdMob）：アプリID・広告の計測（SKAdNetwork）・トラッキングの確認の文（Re:Museum と同じ書き方）
           case "$ADMOB_APP_ID_IOS" in ca-app-pub-*~*) ;; *) echo "ADMOB_APP_ID_IOS が入っていない"; exit 1;; esac
