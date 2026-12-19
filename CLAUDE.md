@@ -48,6 +48,7 @@
   - 次（②）：本番の広告ユニット（バナー1・リワード1を各OSで）を AdMob で作る → AD_TEST=False・AD_UNITS を書きかえ／広告オフの買い切り（両ストアに商品登録してから・@capgo/native-purchases）／Play の「広告」「広告ID」「データセーフティ」と App Store のプライバシー回答（トラッキングの確認を出すので「トラッキングに使う」側）を直す。
 - 12/12 名前が決まった（かいと）：**ゼツメツ日和**（英語名 **Perfect Day for Extinction**）。説明「何度でも進化する、ドット絵サバイバル」（App Store はサブタイトル、Play はタイトルの後ろに「 ― 」でつなぐ）。ウェブ検索では同じ名前のゲームは見つからなかった（似た名前に Steam の「Extinction Day」〔2026年4月・人類を滅ぼす戦略ゲーム〕）。商標（J-PlatPat）はまだ見ていない。12/12 に書きかえた：公開ページの題名と系統の1枚絵の文字（「ゼツメツ日和　観測記録 No.…」）・画像のファイル名（zetsumetsu-biyori_No….png）＝tools/public_edits/2026-12-12.py、アプリのホーム画面の名前（capacitor.config.json の appName・codemagic.yaml の CFBundleDisplayName）。β0.6 のビルドに入る。セーブの名前（ikinokori-v2・ikinokori_save.json）とアプリID jp.ikinokori.app は変えない（つづきが消えるため）。まだ：ストア掲載（Play・App Store Connect）・AdMob のアプリ名・プライバシーポリシーのページ（サイトの ikinokori-privacy.html）。タイトル画面にゲーム名の文字は出ていない（もともと）。
 - 予定（12/12 かいと）：テスター集め（ココナラ・Re:Museum と同じ人でよい）は年内に始める → 年明けにゆっくり残りを進めて **2027年2月に公開**。美術館泥棒（別ゲーム）も並行中で、そちらはまだストア未登録。
+- コンセプト「チープドット」（12/19 かいと）：見た目も音も、いまのドット絵と電子音のまま。UI・グラフィックの作り込みや、生成AIの曲（Gemini の Lyria など）は入れない。
 - テスト用：金星「暑くなる海」から始まる引き継ぎコード（/tmp にしか残っていない。必要なら作り直す：vsave の era 16・図鑑30種）。
 - 公開ページへの変更は tools/public_edits/ に残す（edit_version に渡した組）。
 - （済）次のビルドで入るもの：iOS の対応バージョンを 15 以上に（ITMS-90068、[skip ci] で入れただけ）。iOS 27 SDK は Codemagic の xcode: latest で自動。
