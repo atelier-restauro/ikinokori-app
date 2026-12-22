@@ -1,0 +1,46 @@
+/* 12/22 見た目：発掘タイクーン寄り（羊皮紙・木の板・太いふちどり）。部品の絵は下の script がドットで描いて --pz1〜--pz5 に入れる */
+:root{--pk:#3a1a08;--pkm:#7a4a22}
+.go,.menu button,.kid,.mini,.adbtn,.tog button,.back,.dzx,.buy,.reset,.tabs button,.asc button,.coach button,.cols button,.xb .reset{border:12px solid transparent!important;border-image:var(--pz1) 12 fill / 12px stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--pk)!important;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 #1e0f05cc)}
+.go{padding:2px 4px!important}.menu button{padding:0 4px!important}
+.go:not(.sub),.back,.dzx,.coach button,.tog button.on,.buy:not(:disabled),.cols button.sel{border-image:var(--pz2) 12 fill / 12px stretch!important;color:#2a1004!important}
+.go:disabled,.buy:disabled,.adbtn:disabled{border-image:var(--pz3) 12 fill / 12px stretch!important;color:#efe2cc!important;filter:drop-shadow(2px 3px 0 #1e0f05cc)!important}
+.go small,.menu button small,.kid span,.mini span,.tog button small{color:var(--pkm)!important;opacity:1!important}
+.go:not(.sub) small{color:#5a2406!important}.go:disabled small{color:#dccbb0!important}
+.go:active{transform:translateY(2px);filter:drop-shadow(1px 1px 0 #1e0f05cc)}
+.ico{filter:drop-shadow(1px 1px 0 #1e0f05)}
+.kid b,.mini b{color:var(--pk)!important}.kid em{background:#c98a3a33!important;color:#7a3a0a!important}.kid .new{background:#2ec4d633!important;color:#0a5a66!important}.kid em.nform{background:#e0501a!important;color:#fff6c0!important}
+.kid canvas{background:#d8b47a66!important}
+.mini em{background:#c98a3a33!important;color:#7a3a0a!important}.mini em.nw{background:#2ec4d633!important;color:#0a5a66!important}
+/* 上のパネル（図鑑・記録など）：木の板の上に羊皮紙のカード */
+.panel{background:#3a200c repeating-linear-gradient(0deg,#00000022 0 2px,transparent 2px 24px),#3a200c!important}
+.panel .ptop{background:none!important;border:0!important;border-image:none!important;padding:8px 10px!important;position:relative}
+.panel .ptop::before{content:'';position:absolute;inset:4px 4px 0;border:12px solid transparent;border-image:var(--pz4) 12 fill / 12px stretch;z-index:-1;image-rendering:pixelated}
+.panel .ptop b{color:#fff3dc!important;text-shadow:2px 2px 0 #1e0f05}
+.panel .br,.panel .dexrow,.panel .ach,.panel .fo,.panel .sprow,.panel .stamps div,.step,.spop,.dzc,.coach,.rk{border:12px solid transparent!important;border-image:var(--pz1) 12 fill / 12px stretch!important;border-radius:0!important;background:none!important;color:var(--pk)!important;image-rendering:pixelated}
+.panel .br b,.panel .dexrow b,.panel .ach b,.panel .fo b,.panel .sprow b,.step b,.spop b,.dzc b,.coach b,.panel .nm,.panel .bn{color:var(--pk)!important}
+.panel .dexrow small,.panel .ach small,.panel .ach em,.panel .fo,.panel .sprow small,.panel .sprow p,.panel .fd,.panel .node p,.step p,.spop p,.dzc p,.dzc small,.coach p,.coach small,.spop small{color:var(--pkm)!important}
+.panel .stamps div.on{border-image:var(--pz2) 12 fill / 12px stretch!important;color:#2a1004!important}
+.panel .card>p,.panel .empty,.panel .mh,.panel .wh{color:#f3dfae!important}
+.panel .fp,.panel .dexsum{color:#ffc21a!important;text-shadow:2px 2px 0 #1e0f05}
+.tabs{background:none!important;border-bottom:0!important}
+.tabs button{margin-bottom:0!important;min-height:44px}
+.tabs button.on{border-image:var(--pz2) 12 fill / 12px stretch!important}
+.step canvas{border:2px solid #4a2a12}
+.step em{color:#0a6a78!important}.coach{padding:0!important}.coach b{font-size:18px!important}
+.spop{padding:0!important}.spop em,.sprow em{color:#b0306a!important}
+/* 遊んでいるときの上と下の札：濃い木の板 */
+.chip,.meter,.route,.pause{border:12px solid transparent!important;border-image:var(--pz4) 12 fill / 12px stretch!important;border-radius:0!important;background:none!important;padding:0 2px!important;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #1e0f0599)}
+.pause{width:52px!important;height:52px!important}
+.chip small,.meter{color:#f3dfae!important}.chip .big{color:#fff3dc!important;text-shadow:2px 2px 0 #1e0f05}
+/* 重ねて出る画面：あたたかい暗さ、見出しは太いふちどり */
+.ov{background:#1e0f05e0!important}
+.ov.ttl{background:linear-gradient(#ffb86a 0,#f08a3a 13%,#7a4a2aee 23%,#1e0f0500 38%,#1e0f0500 62%,#1e0f0599 74%,#1e0f05e0 100%)!important}
+.ov.ttl.watch{background:transparent!important}
+.ov h2{color:#fff3dc!important;text-shadow:2px 0 0 #1e0f05,-2px 0 0 #1e0f05,0 2px 0 #1e0f05,0 -2px 0 #1e0f05,3px 3px 0 #1e0f05}
+.logowrap+h2{font-size:15px!important;text-align:center}
+.logowrap{margin:-10px -6px 0;text-align:center}
+.logo{width:100%;image-rendering:pixelated;display:block;min-height:40px}
+.logosub{margin:-6px auto 0;width:max-content;max-width:100%;padding:3px 12px;font:700 12px "M PLUS 1p",sans-serif;color:var(--pk);border:8px solid transparent;border-image:var(--pz1) 12 fill / 8px stretch;image-rendering:pixelated}
+.ov .modes{gap:8px!important}.menu{gap:6px!important}
+.ov .half .go small{font-size:12px!important}
+.ov.ttl .peek{min-height:60px!important}

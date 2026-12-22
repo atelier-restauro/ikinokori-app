@@ -20,7 +20,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-APP_VER = 'β0.6（2026-12-12）'
+APP_VER = 'β0.7（2026-12-22）'
 FEEDBACK_URL = ''  # Googleフォームができたら入れる
 AD_TEST = True  # True＝Google のテスト広告。本番の広告ユニットを作ってから False にして AD_UNITS を書きかえる
 AD_UNITS = {  # Google 公式のテスト用ID（https://developers.google.com/admob/android/test-ads ・ios/test-ads）
