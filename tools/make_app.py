@@ -20,7 +20,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-APP_VER = 'β0.7（2026-12-22）'
+APP_VER = 'β0.8（2026-12-24）'
 FEEDBACK_URL = ''  # Googleフォームができたら入れる
 AD_TEST = True  # True＝Google のテスト広告。本番の広告ユニットを作ってから False にして AD_UNITS を書きかえる
 AD_UNITS = {  # Google 公式のテスト用ID（https://developers.google.com/admob/android/test-ads ・ios/test-ads）
@@ -58,7 +58,8 @@ body:not(.noad) .game{top:calc(env(safe-area-inset-top) + var(--adh,0px))}
 .appver{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
 .fbk{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border-radius:10px;border:2px solid var(--cool);color:#8ff3ff;text-decoration:none;font:400 15px "DotGothic16",monospace}
 </style>'''
-rep('</style>', APP_CSS)
+assert '</style>' in h
+h = h.replace('</style>', APP_CSS, 1)  # いちばん最初の style の終わりに（12/24 に公開ページの style が2つになった）
 
 # ---- セーブの二重保存（WebView の保存領域は、空きが少ないと OS に消されることがあるため。Re:Museum と同じ考え方） ----
 # 保存のたびに、アプリ用フォルダ（Filesystem の DATA）にも同じセーブを書く。起動時、そちらの方が新しければ（または WebView 側が消えていたら）戻して読み直す
