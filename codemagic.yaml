@@ -82,8 +82,11 @@ workflows:
           set -e
           unset CERTIFICATE_PRIVATE_KEY
           ssh-keygen -t rsa -b 2048 -m PEM -f /tmp/cert_key -q -N ""
+          # 古い配布用の証明書を消す。ただし「ニセモノ美術館」（別アプリ・Unity でビルド）の証明書は消さない。
+          # KEEP＝その証明書の公開鍵の目印（秘密ではない）。証明書を更新しても、同じ鍵で作れば変わらない（2026-12-24）
+          KEEP=CB9B5DD3275693DCE9570A1EADF7BFF302C24625BF37E0C238A7721ABF67D368
           for T in DISTRIBUTION IOS_DISTRIBUTION; do
-            for ID in $(app-store-connect certificates list --type $T --json | python3 -c "import json,sys;[print(c['id']) for c in json.load(sys.stdin)]"); do
+            for ID in $(app-store-connect certificates list --type $T --json | python3 -c "import json,sys,base64;K=bytes.fromhex('$KEEP');[print(c['id']) for c in json.load(sys.stdin) for d in [c['attributes'].get('certificateContent')] if d and K not in base64.b64decode(d)]"); do
               app-store-connect certificates delete "$ID" || true
             done
           done
